@@ -23,7 +23,12 @@ const faqSchema = {
 };
 ---
 
-<Layout showMeshGradient={true} structuredData={faqSchema}>
+<Layout
+  title="Free Internet Speed Test | NetSpeed"
+  description="Check download and upload speeds, ping, jitter, packet loss, and loaded latency with NetSpeed's free browser-based internet speed test."
+  showMeshGradient={true}
+  structuredData={faqSchema}
+>
   {/* Main Speed Test Island */}
   <main class="flex-1 flex flex-col justify-center min-h-[480px]">
     <SpeedTest client:load />
@@ -209,7 +214,7 @@ const faqSchema = {
             </p>
             <p class="text-xs md:text-sm text-body leading-relaxed">
               Explore our comprehensive <a
-                href="/blog"
+                href="/blog/"
                 class="text-link hover:underline font-medium">Network Guides</a
               > for in-depth tutorials on configuring router SQM, reducing bufferbloat,
               and troubleshooting ISP throttling.
@@ -239,7 +244,7 @@ const faqSchema = {
               Latest articles.
             </h2>
             <a
-              href="/blog"
+              href="/blog/"
               class="font-mono text-xs text-link hover:text-link-deep transition-colors duration-150 inline-flex items-center gap-1.5 shrink-0"
               aria-label="View all networking guides and articles"
             >
@@ -277,7 +282,7 @@ const faqSchema = {
                 </time>
                 <h3 class="text-base font-semibold tracking-tight text-ink font-sans group-hover:text-link transition-colors duration-150 leading-snug">
                   <a
-                    href={`/blog/${post.id}`}
+                    href={`/blog/${post.id}/`}
                     class="focus:outline-hidden after:absolute after:inset-0"
                   >
                     {post.data.title}

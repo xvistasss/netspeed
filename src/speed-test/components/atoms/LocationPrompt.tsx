@@ -33,7 +33,7 @@ export default function LocationPrompt({
           <p className="text-xs text-body leading-relaxed max-w-xl">
             Use GPS to find the closest edge server for highest accuracy.
             Falls back to IP location in{" "}
-            <span className="font-mono font-bold text-primary tabular-nums">{displayTime}</span>
+            <span className="font-mono font-bold text-primary tabular-nums" aria-hidden="true">{displayTime}</span>
             {" "}if no action is taken.
           </p>
         </div>
@@ -42,14 +42,14 @@ export default function LocationPrompt({
         <button
           onClick={onAllow}
           type="button"
-          className="flex-1 md:flex-none min-h-[36px] bg-primary text-on-primary font-medium text-xs rounded-md py-2 px-4 shadow-xs hover:opacity-90 active:scale-[0.97] transition-[opacity,transform] duration-150 cursor-pointer select-none flex items-center justify-center gap-1.5"
+          className="flex-1 md:flex-none min-h-[44px] bg-primary text-on-primary font-medium text-xs rounded-md py-2 px-4 shadow-xs hover:opacity-90 active:scale-[0.97] transition-[opacity,transform] duration-150 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 cursor-pointer select-none flex items-center justify-center gap-1.5"
         >
           Allow
         </button>
         <button
           onClick={onSkip}
           type="button"
-          className="flex-1 md:flex-none min-h-[36px] bg-canvas hover:bg-canvas-soft border border-hairline hover:border-hairline-strong text-ink font-mono text-xs rounded-md py-2 px-4 shadow-xs transition-colors duration-150 cursor-pointer select-none flex items-center justify-center gap-1.5"
+          className="flex-1 md:flex-none min-h-[44px] bg-canvas hover:bg-canvas-soft border border-hairline hover:border-hairline-strong text-ink font-mono text-xs rounded-md py-2 px-4 shadow-xs transition-colors duration-150 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 cursor-pointer select-none flex items-center justify-center gap-1.5"
         >
           Skip
         </button>

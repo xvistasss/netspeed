@@ -9,7 +9,8 @@
 const CSP = {
   scriptSrc: [
     "https://challenges.cloudflare.com",
-    // Monetag uses WebAssembly compilation; avoid the broader 'unsafe-eval'.
+    // Keep this narrower WASM permission until the active Monetag zone has
+    // been verified under enforcing CSP. Avoid broader 'unsafe-eval'.
     "'wasm-unsafe-eval'",
     "https://www.googletagmanager.com",
     "https://*.googletagmanager.com",
@@ -25,18 +26,12 @@ const CSP = {
     "https://auqot.com",
     "https://ekhay.com",
     "https://b3mny.com",
-    // Exact inline script hash reported for Monetag zone 12264524.
-    "'sha256-qZXLOaBiOd3D4Ypi84lO7EtsJFzqaGjAIHGiXgA/hDM='",
-
-    // Remote script imported by the local Monetag service worker.
+    "https://nap5k.com",
     "https://3nbf4.com",
   ],
 
   styleSrc: [
     "https://fonts.googleapis.com",
-    // Monetag inline style hashes reported for zones 12264522 and 12264523.
-    "'sha256-tBcS5WremP7Q42MMmtSqUO2uGdBDW2BC2IkwiWS1f3E='",
-    "'sha256-9iCWwSuZwwPzbAsH0rJjijUCAdbdMGqO9pBXHcy3dxQ='",
   ],
 
   styleSrcAttr: [
@@ -50,7 +45,7 @@ const CSP = {
     "https://pagead2.googlesyndication.com",
     "https://ep1.adtrafficquality.google",
     "https://aichouphaugn.com",
-    // Monetag impression pixels observed during strict preview validation.
+    // Monetag impression pixels observed in prior zone CSP reports.
     "https://jmosl.com",
     "https://094kk.com",
   ],
@@ -92,14 +87,14 @@ const CSP = {
     "https://ep1.adtrafficquality.google",
     "https://ep2.adtrafficquality.google",
 
-    // HTTPS connection observed for Monetag zone 12274658.
-    "https://ay267.com",
-
-    // Monetag connections observed in browser CSP reports.
+    // Monetag tracking endpoints observed in prior zone CSP reports. Keep
+    // until production reports for the active IPP zone confirm they are unused.
     "https://my.rtmark.net",
     "https://6opo.com",
     "https://255md.com",
     "https://auqot.com",
+    // HTTPS endpoint observed for earning OnClick zone 12274658.
+    "https://ay267.com",
     "https://jmosl.com",
     "https://094kk.com",
   ],

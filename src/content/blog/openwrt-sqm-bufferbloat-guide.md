@@ -1,6 +1,7 @@
 ---
 title: "Configuring OpenWrt SQM (CAKE & FQ-CoDel) to Eliminate Bufferbloat"
-description: "A complete technical walkthrough on configuring Smart Queue Management (SQM) with CAKE and FQ-CoDel on OpenWrt routers to achieve an A+ bufferbloat score under full load."
+seoTitle: "OpenWrt SQM Setup: Configure CAKE and FQ-CoDel"
+description: "Configure OpenWrt SQM with CAKE or FQ-CoDel: measure line rates, set shaping limits and link overhead, then verify loaded latency."
 pubDate: 2026-10-05
 author: "Apurba"
 tags: ["openwrt", "bufferbloat", "sqm", "cake", "networking", "router"]
@@ -9,6 +10,8 @@ tags: ["openwrt", "bufferbloat", "sqm", "cake", "networking", "router"]
 Bufferbloat is the single biggest cause of unpredictable latency spikes, audio cutouts on Zoom calls, and gaming packet delays. When your household connection is saturated by a video backup or game patch download, dumb FIFO (First In, First Out) packet queues in consumer modems and routers balloon, delaying time-critical packets by hundreds of milliseconds.
 
 While upgrading your internet bandwidth tier increases raw throughput, it does not solve queue congestion. The true engineering fix is **Smart Queue Management (SQM)**.
+
+If you are new to the problem, start with our guide to [what bufferbloat is and how to measure it](/blog/bufferbloat-explained/). This article focuses on configuring SQM after you have confirmed that loaded latency rises during a test.
 
 In this guide, we walk through configuring the **CAKE** (Common Applications Kept Enhanced) and **FQ-CoDel** (Fair Queuing Controlled Delay) queue disciplines on an OpenWrt router to eliminate bufferbloat and maintain single-digit loaded latency under 100% upload and download saturation.
 

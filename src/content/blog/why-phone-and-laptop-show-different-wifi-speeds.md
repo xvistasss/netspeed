@@ -1,5 +1,6 @@
 ---
 title: "Why Does My Phone and Laptop Show Different Internet Speeds on the Same Wi-Fi?"
+seoTitle: "Why Phone and Laptop Wi-Fi Speeds Differ | NetSpeed"
 description: "Discover why your phone and laptop get different speed test results on the same Wi-Fi network, and how to isolate hardware, frequency bands, and wireless conditions."
 pubDate: 2026-10-18
 author: "Apurba"
@@ -188,6 +189,6 @@ Use [NetSpeed's network diagnostic tool](/) to measure your download speed, uplo
 
 ### Further reading
 
-- [How to Read and Understand Your Speed Test Results](/blog/understanding-speed-test-results)
-- [Why Your WiFi Speed Differs from Ethernet](/blog/wifi-vs-ethernet)
-- [How to Troubleshoot Slow Internet at Home](/blog/troubleshooting-slow-internet)
+- [How to Read and Understand Your Speed Test Results](/blog/understanding-speed-test-results/)
+- [Why Your WiFi Speed Differs from Ethernet](/blog/wifi-vs-ethernet/)
+- [How to Troubleshoot Slow Internet at Home](/blog/troubleshooting-slow-internet/)

@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
+import { normalizeCanonicalPath } from "../common/seo/normalizeCanonicalPath";
 
 export const GET: APIRoute = async ({ site }) => {
   const origin = site ? new URL(site).origin : "https://freenetspeed.com";
@@ -23,7 +24,7 @@ export const GET: APIRoute = async ({ site }) => {
       const rawDate = post?.data?.updatedDate || post?.data?.pubDate;
       const validDate = rawDate instanceof Date && !isNaN(rawDate.getTime()) ? rawDate : new Date();
       return {
-        loc: `/blog/${post.id}`,
+        loc: normalizeCanonicalPath(`/blog/${post.id}`),
         priority: "0.8",
         changefreq: "daily",
         lastmod: validDate.toISOString().split("T")[0],
@@ -41,7 +42,7 @@ export const GET: APIRoute = async ({ site }) => {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
   <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     ${allPages.map((page) => {
-    const locUrl = page.loc === "/" ? `${origin}/` : `${origin}${page.loc}`;
+    const locUrl = new URL(normalizeCanonicalPath(page.loc), `${origin}/`).href;
     return `
       <url>
         <loc>${locUrl}</loc>

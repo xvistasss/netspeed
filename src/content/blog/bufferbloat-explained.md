@@ -50,6 +50,8 @@ The most effective solution for bufferbloat is proper queue management at your r
 
 Many modern routers support SQM through their stock firmware or through third-party firmware like OpenWrt or DD-WRT. If your router supports SQM, enabling it is usually as simple as toggling a setting and specifying your download and upload speeds.
 
+For a router-by-router setup path, see our [OpenWrt SQM guide for CAKE and FQ-CoDel](/blog/openwrt-sqm-bufferbloat-guide/).
+
 **If your router does not support SQM**, you have a few options:
 
 - Upgrade to a router that supports fq_codel or CAKE natively.

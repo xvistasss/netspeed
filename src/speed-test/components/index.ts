@@ -22,4 +22,3 @@ export { default as DetailedMeasurements } from "./DetailedMeasurements";
 export { default as QualityScores } from "./QualityScores";
 export { default as TechnicalLogs } from "./TechnicalLogs";
 export { default as TerminalSimulator } from "./TerminalSimulator";
-export { default as FAQ } from "./FAQ.astro";

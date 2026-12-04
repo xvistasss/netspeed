@@ -1,0 +1,46 @@
+<script is:inline>
+  (() => {
+    let adLoaded = false;
+
+    const loadAd = () => {
+      if (adLoaded) return;
+      adLoaded = true;
+
+      const script = document.createElement("script");
+      script.dataset.zone = "12274658";
+      script.src = "https://al5sm.com/tag.min.js";
+      script.async = true;
+      document.head.appendChild(script);
+    };
+
+    const observeGuide = () => {
+      const placement = document.getElementById("seo-content-section");
+      if (!placement) return;
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            loadAd();
+          }
+        });
+        observer.observe(placement);
+        return;
+      }
+
+      const loadAfterGuideEnters = () => {
+        if (placement.getBoundingClientRect().top > window.innerHeight) return;
+        window.removeEventListener("scroll", loadAfterGuideEnters);
+        loadAd();
+      };
+      window.addEventListener("scroll", loadAfterGuideEnters, { passive: true });
+      loadAfterGuideEnters();
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", observeGuide, { once: true });
+    } else {
+      observeGuide();
+    }
+  })();
+</script>

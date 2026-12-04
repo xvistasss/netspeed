@@ -3,6 +3,7 @@ import Layout from "./Layout.astro";
 
 interface Props {
   title: string;
+  seoTitle?: string;
   description: string;
   pubDate: Date | string;
   updatedDate?: Date | string;
@@ -12,6 +13,7 @@ interface Props {
 
 const {
   title = "Blog Article",
+  seoTitle,
   description = "",
   pubDate = new Date(),
   updatedDate,
@@ -79,7 +81,7 @@ const jsonLd = {
 ---
 
 <Layout
-  title={`${title} — NetSpeed Blog`}
+  title={seoTitle || `${title} — NetSpeed Blog`}
   description={description}
   structuredData={jsonLd}
 >
@@ -88,7 +90,7 @@ const jsonLd = {
       {/* Article Header */}
       <header class="flex flex-col gap-4 border-b border-hairline pb-8">
         <a
-          href="/blog"
+          href="/blog/"
           class="font-mono text-xs uppercase tracking-wider text-link hover:text-link-deep transition-colors duration-150 inline-flex items-center gap-1.5"
         >
           <svg
