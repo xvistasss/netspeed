@@ -3,10 +3,10 @@ import { version } from "../../package.json";
 
 const navLinks = [
   { href: "/", label: "Speed Test" },
-  { href: "/how-it-works", label: "How It Works" },
-  { href: "/blog", label: "Guides" },
-  { href: "/faq", label: "FAQ" },
-  { href: "/about", label: "About" },
+  { href: "/how-it-works/", label: "How It Works" },
+  { href: "/blog/", label: "Guides" },
+  { href: "/faq/", label: "FAQ" },
+  { href: "/about/", label: "About" },
 ];
 ---
 
@@ -62,7 +62,7 @@ const navLinks = [
     <div class="flex items-center gap-1.5 md:gap-2 shrink-0">
       <button
         id="header-terminal-toggle"
-        class="min-w-[36px] min-h-[36px] w-8 h-8 md:w-9 md:h-9 rounded-full border border-hairline bg-canvas hover:bg-canvas-soft hover:text-ink text-mute active:scale-95 transition-[background-color,color,transform] shadow-xs flex items-center justify-center cursor-pointer select-none"
+        class="min-w-11 min-h-11 rounded-full border border-hairline bg-canvas hover:bg-canvas-soft hover:text-ink text-mute active:scale-95 transition-[background-color,color,transform] shadow-xs flex items-center justify-center focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 cursor-pointer select-none"
         title="Toggle Terminal"
         aria-label="Toggle terminal panel"
       >
@@ -81,7 +81,7 @@ const navLinks = [
 
       <button
         id="header-theme-toggle"
-        class="min-w-[36px] min-h-[36px] w-8 h-8 md:w-9 md:h-9 rounded-full border border-hairline bg-canvas hover:bg-canvas-soft hover:text-ink text-mute active:scale-95 transition-[background-color,color,transform] shadow-xs flex items-center justify-center cursor-pointer select-none"
+        class="min-w-11 min-h-11 rounded-full border border-hairline bg-canvas hover:bg-canvas-soft hover:text-ink text-mute active:scale-95 transition-[background-color,color,transform] shadow-xs flex items-center justify-center focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 cursor-pointer select-none"
         title="Switch Theme"
         aria-label="Toggle dark mode"
       >
@@ -116,7 +116,7 @@ const navLinks = [
       <!-- Mobile Menu Button -->
       <button
         id="header-mobile-menu-toggle"
-        class="lg:hidden min-w-[36px] min-h-[36px] w-8 h-8 md:w-9 md:h-9 rounded-full border border-hairline bg-canvas hover:bg-canvas-soft hover:text-ink text-mute active:scale-95 transition-[background-color,color,transform] shadow-xs flex items-center justify-center cursor-pointer select-none"
+        class="lg:hidden min-w-11 min-h-11 rounded-full border border-hairline bg-canvas hover:bg-canvas-soft hover:text-ink text-mute active:scale-95 transition-[background-color,color,transform] shadow-xs flex items-center justify-center focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 cursor-pointer select-none"
         title="Open Menu"
         aria-label="Toggle navigation menu"
         aria-expanded="false"

@@ -6,6 +6,10 @@ import SeoMeta from "./head/SeoMeta.astro";
 import JsonLd from "./head/JsonLd.astro";
 import Analytics from "./head/Analytics.astro";
 import ThemeScript from "./head/ThemeScript.astro";
+import MonetagOnClick from "../common/ads/MonetagOnClick.astro";
+import MonetagMultitag from "../common/ads/MonetagMultitag.astro";
+import MonetagInPagePush from "../common/ads/MonetagInPagePush.astro";
+import { normalizeCanonicalPath } from "../common/seo/normalizeCanonicalPath";
 
 interface Props {
   title?: string;
@@ -26,7 +30,7 @@ const {
 } = Astro.props;
 
 const siteOrigin = Astro.site?.origin || "https://freenetspeed.com";
-const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const pathname = normalizeCanonicalPath(Astro.url.pathname);
 const canonicalUrl = new URL(pathname === "/" ? "/" : pathname, siteOrigin).href;
 const ogImageUrl = new URL("/og-image.png", siteOrigin).href;
 ---
@@ -52,13 +56,9 @@ const ogImageUrl = new URL("/og-image.png", siteOrigin).href;
     />
     <Analytics />
     <ThemeScript />
-    <script src="https://quge5.com/88/tag.min.js" data-zone="310249" async data-cfasync="false"></script>
-    <script>
-      const monetagScript = document.createElement("script");
-      monetagScript.dataset.zone = "12274658";
-      monetagScript.src = "https://al5sm.com/tag.min.js";
-      (document.body ?? document.documentElement).appendChild(monetagScript);
-    </script>
+    <MonetagOnClick />
+    <MonetagMultitag />
+    <MonetagInPagePush />
   </head>
   <body class="bg-canvas-soft text-ink font-sans antialiased min-h-screen relative">
     <a

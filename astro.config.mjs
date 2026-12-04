@@ -13,7 +13,7 @@ const pkg = JSON.parse(readFileSync('./package.json', 'utf-8'));
 // https://astro.build/config
 export default defineConfig({
   site: 'https://freenetspeed.com',
-  trailingSlash: 'never',
+  trailingSlash: 'always',
   output: 'server',
   markdown: {
     syntaxHighlight: 'prism',

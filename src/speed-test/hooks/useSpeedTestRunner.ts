@@ -18,6 +18,7 @@ import {
   downloadTestResultCsv,
   selectNearestEdge,
   describeServerSelection,
+  trackSpeedTestEvent,
 } from "../utils";
 import { CONFIG } from "../constants";
 
@@ -173,6 +174,7 @@ export function useSpeedTestRunner({
 
   const runPacketLossCheck = useCallback(
     (realLossPercent: number) => {
+      trackSpeedTestEvent("speed_test_complete");
       setPhase("complete");
       setProgressPercent(100);
       setStatusMessage("Speed test complete.");
@@ -210,6 +212,7 @@ export function useSpeedTestRunner({
   const startSpeedTest = useCallback(async () => {
     if (startDisabled.current) return;
     if (phase !== "idle" && phase !== "complete" && phase !== "error") return;
+    trackSpeedTestEvent("speed_test_start");
     startDisabled.current = true;
     setTimeout(() => {
       startDisabled.current = false;
@@ -718,6 +721,7 @@ export function useSpeedTestRunner({
           break;
 
         case "ERROR":
+          trackSpeedTestEvent("speed_test_error");
           setIsStarting(false);
           setPhase("error");
           setStatusMessage(`Test failure: ${data.message}`);

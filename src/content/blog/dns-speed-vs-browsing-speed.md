@@ -1,5 +1,6 @@
 ---
 title: "Does Changing DNS Make Your Internet Faster? Testing 1.1.1.1, 8.8.8.8, and ISP Resolvers"
+seoTitle: "Does Changing DNS Make Internet Faster? | NetSpeed"
 description: "Many users believe changing DNS improves download speeds. Here is what DNS actually does, how to measure lookup latency, and when switching resolvers makes browsing faster."
 pubDate: 2026-09-25
 author: "Apurba"

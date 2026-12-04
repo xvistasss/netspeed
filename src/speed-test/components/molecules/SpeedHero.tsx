@@ -27,13 +27,13 @@ export default function SpeedHero({
         Speed Test &bull; Network Diagnostics
       </span>
       <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-ink font-sans">
-        NetSpeed - Accurate Internet Speed Test
+        Free Internet Speed Test
       </h1>
       <p className="text-sm md:text-base text-body max-w-2xl mt-1 leading-relaxed">
-        Test your internet download speed, upload speed, ping latency, jitter, and bufferbloat with NetSpeed's free online speed test and latency checker.
+        Measure download and upload speed, ping, jitter, packet loss, and how your latency changes under load.
       </p>
       <p className="text-xs text-mute mt-1">
-        Uncompressed cryptographic edge payloads for accurate, real-world connection diagnostics.
+        See how your connection responds under load, not only its peak download speed.
       </p>
 
       {/* Action Buttons */}
